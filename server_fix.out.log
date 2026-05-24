@@ -1,0 +1,33 @@
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (18ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      PRAGMA journal_mode = 'wal';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE TABLE "Students" (
+          "Id" INTEGER NOT NULL CONSTRAINT "PK_Students" PRIMARY KEY AUTOINCREMENT,
+          "FullName" TEXT NOT NULL,
+          "RollNumber" TEXT NOT NULL,
+          "Email" TEXT NOT NULL,
+          "Course" TEXT NOT NULL,
+          "Semester" INTEGER NOT NULL,
+          "AttendancePercentage" TEXT NOT NULL,
+          "AdmissionDate" TEXT NOT NULL
+      );
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      CREATE UNIQUE INDEX "IX_Students_RollNumber" ON "Students" ("RollNumber");
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5108
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\SMS_dotnet
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]
+      Failed to determine the https port for redirect.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "s"."Id", "s"."AdmissionDate", "s"."AttendancePercentage", "s"."Course", "s"."Email", "s"."FullName", "s"."RollNumber", "s"."Semester"
+      FROM "Students" AS "s"
+      ORDER BY "s"."FullName"

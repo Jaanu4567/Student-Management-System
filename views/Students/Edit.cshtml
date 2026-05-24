@@ -1,0 +1,22 @@
+@model Student
+
+@{
+    ViewData["Title"] = "Edit Student";
+}
+
+<div class="toolbar form-heading">
+    <div>
+        <h1>Edit Student</h1>
+        <div class="muted">Update student information.</div>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" class="panel student-form">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" model="Model" />
+
+    <div class="form-actions">
+        <button type="submit">Save Changes</button>
+        <a class="button secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>

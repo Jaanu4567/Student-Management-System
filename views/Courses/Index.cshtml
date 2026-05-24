@@ -1,0 +1,29 @@
+@model IEnumerable<CourseSummary>
+
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<div class="toolbar">
+    <div>
+        <h1>Courses</h1>
+        <div class="muted">Choose a course to view or add students in that course.</div>
+    </div>
+    <a class="button" asp-controller="Students" asp-action="Create">Add Student</a>
+</div>
+
+<div class="course-grid">
+    @foreach (var course in Model)
+    {
+        <section class="course-card">
+            <div>
+                <h2>@course.Name</h2>
+                <div class="muted">@course.StudentCount student@(course.StudentCount == 1 ? "" : "s")</div>
+            </div>
+            <div class="actions">
+                <a class="button secondary" asp-controller="Students" asp-action="Index" asp-route-course="@course.Name">View Students</a>
+                <a class="button" asp-controller="Students" asp-action="Create" asp-route-course="@course.Name">Add Student</a>
+            </div>
+        </section>
+    }
+</div>

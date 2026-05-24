@@ -1,0 +1,3 @@
+D:\SMS_dotnet\SMS_dotnet.csproj : error NU1301: Unable to get repository signature information for source https://api.nuget.org/v3-index/repository-signatures/5.0.0/index.json.
+D:\SMS_dotnet\SMS_dotnet.csproj : error NU1301:   An attempt was made to access a socket in a way forbidden by its access permissions. (api.nuget.org:443)
+D:\SMS_dotnet\SMS_dotnet.csproj : error NU1301:   An attempt was made to access a socket in a way forbidden by its access permissions.

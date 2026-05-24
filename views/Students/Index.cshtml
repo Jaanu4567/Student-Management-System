@@ -1,0 +1,65 @@
+@model IEnumerable<Student>
+
+@{
+    ViewData["Title"] = "Students";
+}
+
+<div class="toolbar">
+    <div>
+        <h1>@(string.IsNullOrWhiteSpace(ViewData["Course"]?.ToString()) ? "Students" : $"{ViewData["Course"]} Students")</h1>
+        <div class="muted">Manage admissions, courses, attendance, and student records.</div>
+    </div>
+    <a class="button" asp-action="Create" asp-route-course="@ViewData["Course"]">Add Student</a>
+</div>
+
+<div class="panel">
+    <form asp-action="Index" method="get" class="toolbar">
+        <input name="search" value="@ViewData["Search"]" placeholder="Search name, roll number, or course" />
+        <select name="course" asp-items="ViewBag.CourseOptions"></select>
+        <button type="submit">Search</button>
+        <a class="button secondary" asp-action="Index">Clear</a>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <p class="muted">No students found.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No.</th>
+                    <th>Course</th>
+                    <th>Semester
+                    </th>
+                    <th>Attendance</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var student in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@student.FullName</strong><br />
+                            <span class="muted">@student.Email</span>
+                        </td>
+                        <td>@student.RollNumber</td>
+                        <td>@student.Course</td>
+                        <td>@student.Semester</td>
+                        <td>@student.AttendancePercentage.ToString("0.##")%</td>
+                        <td>
+                            <div class="actions">
+                                <a class="button secondary" asp-action="Details" asp-route-id="@student.Id">View</a>
+                                <a class="button secondary" asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+                                <a class="button danger" asp-action="Delete" asp-route-id="@student.Id">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

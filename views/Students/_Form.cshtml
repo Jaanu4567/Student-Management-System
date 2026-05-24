@@ -1,0 +1,54 @@
+@model Student
+
+<div asp-validation-summary="ModelOnly"></div>
+
+<div class="form-section-title">Student Details</div>
+<div class="form-grid">
+    <div>
+        <label asp-for="FullName"></label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <div>
+        <label asp-for="RollNumber"></label>
+        <input asp-for="RollNumber" />
+        <span asp-validation-for="RollNumber"></span>
+    </div>
+</div>
+
+<div class="form-section-title">Contact</div>
+<div class="form-grid">
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+</div>
+
+<div class="form-section-title">Academic Information</div>
+<div class="form-grid">
+    <div>
+        <label asp-for="Course"></label>
+        <select asp-for="Course" asp-items="ViewBag.CourseOptions"></select>
+        <span asp-validation-for="Course"></span>
+    </div>
+
+    <div>
+        <label asp-for="Semester"></label>
+        <input asp-for="Semester" />
+        <span asp-validation-for="Semester"></span>
+    </div>
+
+    <div>
+        <label asp-for="AttendancePercentage"></label>
+        <input asp-for="AttendancePercentage" />
+        <span asp-validation-for="AttendancePercentage"></span>
+    </div>
+    
+    <div>
+        <label asp-for="AdmissionDate"></label>
+        <input asp-for="AdmissionDate" />
+        <span asp-validation-for="AdmissionDate"></span>
+    </div>
+</div>

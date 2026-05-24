@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Student Management System</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #eef6f8;
+            --panel: #ffffff;
+            --text: #20313a;
+            --muted: #627987;
+            --line: #cfe0e6;
+            --brand: #b7dde5;
+            --brand-dark: #286b78;
+            --danger: #b42318;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header {
+            background: var(--panel);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .topbar,
+        main {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 64px;
+            gap: 16px;
+        }
+
+        .brand {
+            color: var(--brand-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logout-form {
+            margin: 0;
+        }
+
+        .nav-button {
+            min-height: auto;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        main {
+            padding: 28px 0 44px;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-heading {
+            max-width: 720px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        .form-heading.toolbar {
+            justify-content: center;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .student-form {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 28px;
+        }
+
+        .login-form {
+            max-width: 520px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 1.75rem;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: .86rem;
+            text-transform: uppercase;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .button,
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 38px;
+            padding: 8px 14px;
+            border: 1px solid var(--brand);
+            border-radius: 6px;
+            background: var(--brand);
+            color: var(--brand-dark);
+            font: inherit;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .button.secondary {
+            background: #ffffff;
+            color: var(--brand-dark);
+        }
+
+        .button.danger,
+        button.danger {
+            border-color: var(--danger);
+            background: var(--danger);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 16px;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .form-section-title {
+            max-width: 520px;
+            margin: 22px auto 4px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--line);
+            color: var(--brand-dark);
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .form-section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        input {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        select {
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #ffffff;
+            font: inherit;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .course-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 160px;
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+        }
+
+        .course-card h2 {
+            margin: 0 0 6px;
+            color: var(--brand-dark);
+            font-size: 1.5rem;
+        }
+
+        .field-validation-error,
+        .validation-summary-errors {
+            color: var(--danger);
+            font-size: .92rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 12px 18px;
+            margin: 0;
+        }
+
+        dt {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        dd {
+            margin: 0;
+        }
+
+        @@media (max-width: 720px) {
+            .toolbar,
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-grid,
+            dl {
+                grid-template-columns: 1fr;
+            }
+
+            table,
+            thead,
+            tbody,
+            th,
+            td,
+            tr {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                border-bottom: 1px solid var(--line);
+                padding: 10px 0;
+            }
+
+            td {
+                border: 0;
+                padding: 6px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="topbar">
+            <a class="brand" asp-controller="Students" asp-action="Index">Student Management System</a>
+            <nav>
+                @if (Context.Session.GetString(MyMvcApp.Controllers.AccountController.AdminSessionKey) is not null)
+                {
+                    <a asp-controller="Courses" asp-action="Index">Courses</a>
+                    <a asp-controller="Students" asp-action="Index">Students</a>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="logout-form">
+                        <button type="submit" class="nav-button">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

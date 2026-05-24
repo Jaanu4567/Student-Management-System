@@ -1,0 +1,35 @@
+@model Student
+
+@{
+    ViewData["Title"] = "Student Details";
+}
+
+<div class="toolbar">
+    <div>
+        <h1>@Model.FullName</h1>
+        <div class="muted">@Model.RollNumber</div>
+    </div>
+    <div class="actions">
+        <a class="button secondary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        <a class="button secondary" asp-action="Index">Back</a>
+    </div>
+</div>
+
+<div class="panel">
+    <dl>
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>Course</dt>
+        <dd>@Model.Course</dd>
+
+        <dt>Semester</dt>
+        <dd>@Model.Semester</dd>
+
+        <dt>Attendance</dt>
+        <dd>@Model.AttendancePercentage.ToString("0.##")%</dd>
+
+        <dt>Admission Date</dt>
+        <dd>@Model.AdmissionDate.ToString("dd MMM yyyy")</dd>
+    </dl>
+</div>
